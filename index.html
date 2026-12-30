@@ -10,8 +10,12 @@
 <meta property="og:title" content="Click Happens: Human Cyber News with Ant Davis">
 <meta property="og:description" content="Watch the latest episode on YouTube, or listen on Spotify, Apple Podcasts and more.">
 <meta property="og:url" content="https://podcast.antdavis.com">
-<meta property="og:image" content="https://podcast.antdavis.com/click-happens-cover-wordmark-square.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://podcast.antdavis.com/click-happens-share-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Click Happens with Ant Davis. Cyber news made simple, so even your mum gets it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://podcast.antdavis.com/click-happens-share-image.jpg">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +86,12 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .pair .t{font-size:14px}
 .pair .arrow{display:none}
 
+/* More videos, two thumbnails side by side */
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vid{display:block;transition:transform .15s ease}
+.vid .shot{border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.vid .t{font-size:14px;line-height:1.3;margin-top:8px}
+
 /* Social links */
 .social{display:flex;justify-content:center;gap:26px;margin-top:20px}
 .social a{display:grid;justify-items:center;gap:6px;font-size:12px;color:var(--mut);transition:color .15s ease}
@@ -90,7 +100,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 footer{margin-top:28px;text-align:center;font-size:12px;color:#8a8a8a}
 .note{margin:0 0 14px;text-align:center;font-size:12px;color:var(--mut)}
 @media (hover:hover){
-  .ep:hover,a.link:hover{transform:translateY(-2px)}
+  .ep:hover,.vid:hover,a.link:hover{transform:translateY(-2px)}
   a.link:hover{border-color:var(--y)}
   .social a:hover{color:var(--y)}
 }
@@ -186,10 +196,8 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:#8a8a8a}
     node.addEventListener("auxclick", fn);
   }
 
-  // The big episode picture. It comes from the YouTube link, so changing the link changes the picture.
-  function episode(l, id, title) {
-    var a = el("a", "ep");
-    a.href = l.url; a.rel = "noopener";
+  // A 16:9 picture for a YouTube video.
+  function picture(id) {
     var shot = el("div", "shot");
     var img = document.createElement("img");
     img.alt = "";
@@ -199,6 +207,24 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:#8a8a8a}
     img.onerror = useSmall;
     img.src = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
     shot.appendChild(img);
+    return shot;
+  }
+
+  // A smaller thumbnail with its title, for the "More videos" section.
+  function video(l, id) {
+    var a = el("a", "vid");
+    a.href = l.url; a.rel = "noopener";
+    a.appendChild(picture(id));
+    a.appendChild(el("div", "t", l.title));
+    track(a, l);
+    return a;
+  }
+
+  // The big episode picture. It comes from the YouTube link, so changing the link changes the picture.
+  function episode(l, id, title) {
+    var a = el("a", "ep");
+    a.href = l.url; a.rel = "noopener";
+    var shot = picture(id);
     a.appendChild(shot);
     var cta = el("div", "cta"), play = el("div", "play"), body = el("div", "body");
     play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>';
@@ -267,6 +293,12 @@ footer{margin-top:28px;text-align:center;font-size:12px;color:#8a8a8a}
     order.forEach(function (key) {
       var listen = key === "Listen", box = root;
       if (key) root.appendChild(el("h2", null, key === "Read and follow" && social.length ? "Read" : key));
+      // Any section made up only of YouTube videos shows as thumbnails.
+      if (groups[key].every(function (x) { return x.st === "live" && videoId(x.l.url); })) {
+        box = el("div", "vids"); root.appendChild(box);
+        groups[key].forEach(function (x) { box.appendChild(video(x.l, videoId(x.l.url))); });
+        return;
+      }
       if (listen) { box = el("div", "pair"); root.appendChild(box); }
       groups[key].forEach(function (x) {
         box.appendChild(card(x.l, x.st, now, listen ? x.l.title.replace(/^Listen on /i, "") : null));
