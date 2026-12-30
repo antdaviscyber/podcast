@@ -4,62 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Click Happens: Human Cyber News with Ant Davis</title>
-<meta name="description" content="Listen to the latest episode of Click Happens: Human Cyber News with Ant Davis, on YouTube, Spotify, Apple Podcasts and more.">
+<meta name="description" content="Watch the latest episode of Click Happens: Human Cyber News with Ant Davis on YouTube, or listen on Spotify, Apple Podcasts and more.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Click Happens: Human Cyber News with Ant Davis">
-<meta property="og:description" content="Listen to the latest episode on YouTube, Spotify, Apple Podcasts and more.">
+<meta property="og:description" content="Watch the latest episode on YouTube, or listen on Spotify, Apple Podcasts and more.">
 <meta property="og:url" content="https://podcast.antdavis.com">
+<meta property="og:image" content="https://podcast.antdavis.com/click-happens-cover-wordmark-square.jpg">
 <meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 @font-face{
   font-family:"Barber Chop";
   src:url("https://raw.githubusercontent.com/antdaviscyber/assets/main/BarberChop.otf") format("opentype");
   font-display:swap;
 }
-:root{--y:#fecf00;--card:#141414;--line:#2b2b2b;--txt:#f5f5f5;--mut:#a3a3a3}
+:root{--y:#ffd100;--card:#141414;--line:#2b2b2b;--txt:#f5f5f5;--mut:#a3a3a3}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{
   background:#000;color:var(--txt);min-height:100vh;
-  font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
-  background-image:
-    radial-gradient(90% 46% at 50% -8%,rgba(254,207,0,.30),transparent 70%),
-    radial-gradient(60% 40% at 100% 100%,rgba(254,207,0,.09),transparent 70%);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-image:radial-gradient(90% 46% at 50% -8%,rgba(255,209,0,.26),transparent 70%);
   background-repeat:no-repeat;background-attachment:fixed;
   -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:480px;margin:0 auto;padding:52px 18px calc(40px + env(safe-area-inset-bottom))}
-header{text-align:center;margin-bottom:30px}
-.avatar{
-  width:96px;height:96px;border-radius:50%;margin:0 auto 16px;overflow:hidden;
-  background:var(--y);color:#000;display:grid;place-items:center;
-  font:34px/1 "Barber Chop",Impact,"Arial Black",sans-serif;
-  box-shadow:0 0 0 3px #000,0 0 0 5px var(--y),0 10px 40px rgba(254,207,0,.25);
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px calc(36px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.logo{flex:none;width:68px;height:68px;border-radius:14px;background:var(--y);display:block}
+h1{margin:0;font:400 34px/1 "Barber Chop",Impact,"Arial Black",sans-serif;letter-spacing:.5px;text-transform:uppercase;color:var(--y)}
+.tag{margin:5px 0 0;font-weight:500;font-size:14px}
+h2{margin:24px 0 10px;font:400 21px/1.1 "Barber Chop",Impact,"Arial Black",sans-serif;letter-spacing:.4px;color:var(--y)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Latest episode */
+.ep{
+  display:block;margin:0 0 12px;border-radius:20px;overflow:hidden;background:var(--y);color:#000;
+  border:4px solid var(--y);box-shadow:0 18px 60px rgba(255,209,0,.22);transition:transform .15s ease;
 }
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-h1{
-  margin:0;font:38px/1.05 "Barber Chop",Impact,"Arial Black",sans-serif;
-  letter-spacing:.5px;text-transform:uppercase;color:var(--y);
-}
-.tag{margin:8px 0 0;font-weight:700;font-size:15px;letter-spacing:.3px}
-.bio{margin:10px auto 0;max-width:340px;color:var(--mut);font-size:14px;line-height:1.5}
-h2{
-  margin:26px 0 10px;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--y);
-}
+.shot{position:relative;aspect-ratio:16/9;background:var(--y);border-radius:14px 14px 0 0;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cta{display:flex;align-items:center;gap:12px;padding:12px 12px 10px}
+.cta .play{flex:none;width:44px;height:44px;border-radius:50%;background:#000;display:grid;place-items:center}
+.cta .play svg{width:20px;height:20px;fill:var(--y);margin-left:3px}
+.cta .t{font-size:17px}
+.cta .s{color:rgba(0,0,0,.75)}
+
 .link{
-  display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 0 12px;
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  color:var(--txt);text-decoration:none;
-  transition:transform .15s ease,border-color .15s ease;
+  display:flex;align-items:center;gap:14px;padding:12px 16px;margin:0 0 12px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;transition:transform .15s ease,border-color .15s ease;
 }
-a.link:hover,a.link:focus-visible{transform:translateY(-2px);border-color:var(--y);outline:none}
-a.link:active{transform:scale(.99)}
-.ico{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(254,207,0,.12);display:grid;place-items:center;color:var(--y)}
-.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico{flex:none;width:38px;height:38px;border-radius:11px;background:rgba(255,209,0,.12);display:grid;place-items:center;color:var(--y)}
+.ico svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .body{flex:1;min-width:0}
 .t{font-weight:700;font-size:16px;line-height:1.25}
 .s{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.35}
@@ -67,32 +67,49 @@ a.link:active{transform:scale(.99)}
 .arrow{flex:none;width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .link.featured{background:var(--y);border-color:var(--y);color:#000}
 .link.featured .ico{background:#000;color:var(--y)}
-.link.featured .s{color:rgba(0,0,0,.72)}
+.link.featured .s{color:rgba(0,0,0,.75)}
 .link.featured .soon{color:#000}
 .link.featured .arrow{stroke:#000}
-.link.ended{opacity:.42;filter:grayscale(1);cursor:default}
-.pill{flex:none;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border:1px solid var(--mut);color:var(--mut);padding:3px 8px;border-radius:99px}
-footer{margin-top:34px;text-align:center;font-size:12px;color:#666}
-footer a{color:#888;text-decoration:none}
+.link.ended{opacity:.42;filter:grayscale(1)}
+.pill{flex:none;font-size:11px;font-weight:700;border:1px solid var(--mut);color:var(--mut);padding:3px 8px;border-radius:99px}
+
+/* Smaller listening buttons, two to a row */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .link{margin:0;padding:9px 11px;gap:10px;border-radius:14px}
+.pair .link:last-child:nth-child(odd){grid-column:1/-1}
+.pair .ico{width:32px;height:32px;border-radius:9px}
+.pair .ico svg{width:18px;height:18px}
+.pair .t{font-size:14px}
+.pair .arrow{display:none}
+
+/* Social links */
+.social{display:flex;justify-content:center;gap:26px;margin-top:20px}
+.social a{display:grid;justify-items:center;gap:6px;font-size:12px;color:var(--mut);transition:color .15s ease}
+.social .ico{width:44px;height:44px;border-radius:50%}
+
+footer{margin-top:28px;text-align:center;font-size:12px;color:#8a8a8a}
 .note{margin:0 0 14px;text-align:center;font-size:12px;color:var(--mut)}
-.label{margin:20px 0 0;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--y)}
-body.pod .avatar{width:220px;height:220px;border-radius:26px;font-size:76px;box-shadow:0 0 0 3px #000,0 0 0 5px var(--y),0 18px 60px rgba(254,207,0,.28)}
-body.pod h1{font-size:34px}
-body.pod .bio{color:var(--txt);font-size:18px;font-weight:700;line-height:1.35;margin-top:6px;max-width:420px}
+@media (hover:hover){
+  .ep:hover,a.link:hover{transform:translateY(-2px)}
+  a.link:hover{border-color:var(--y)}
+  .social a:hover{color:var(--y)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="avatar" id="avatar">AD</div>
-    <h1 id="name">Ant Davis</h1>
-    <p class="tag" id="tagline">Keeping Cyber Simple</p>
-    <p class="label" id="eplabel" hidden>Latest episode</p>
-    <p class="bio" id="bio"></p>
+    <img class="logo" src="/click-happens-cover-wordmark-square.jpg" alt="" width="68" height="68">
+    <div>
+      <h1 id="name">Click Happens</h1>
+      <p class="tag" id="tagline">Human Cyber News with Ant Davis</p>
+    </div>
   </header>
-  <main id="links"></main>
+  <main id="links"><div class="ep" aria-hidden="true"><div class="shot"></div><div class="cta"><div class="body"><div class="t">&nbsp;</div><div class="s">&nbsp;</div></div></div></div></main>
   <noscript>
-    <a class="link" href="https://youtube.com/@antdaviscyber"><div class="body"><div class="t">Watch on YouTube</div></div></a>
+    <style>#links{display:none}</style>
+    <a class="link featured" href="https://youtube.com/@antdaviscyber"><div class="body"><div class="t">Watch on YouTube</div></div></a>
     <a class="link" href="https://open.spotify.com/show/7rwzcRsKrXbASFBfiXoCZ6"><div class="body"><div class="t">Listen on Spotify</div></div></a>
     <a class="link" href="https://podcasts.apple.com/us/podcast/id1784126196"><div class="body"><div class="t">Listen on Apple Podcasts</div></div></a>
     <a class="link" href="https://pod.link/1784126196"><div class="body"><div class="t">More ways to listen</div></div></a>
@@ -100,18 +117,15 @@ body.pod .bio{color:var(--txt);font-size:18px;font-weight:700;line-height:1.35;m
   <footer>@antdaviscyber &middot; <a href="https://antdavis.com">antdavis.com</a></footer>
 </div>
 
-<script>window.LINKS_PAGE = "podcast";</script>
 <script src="/config.js"></script>
 <script>
 (function () {
   var C = window.LINKS_CONFIG, ICONS = window.LINK_ICONS;
-  var PAGE = window.LINKS_PAGE || "main";
-  var IS_POD = PAGE === "podcast";
-  if (IS_POD) document.body.classList.add("pod");
+  var PAGE = "podcast";
   var CACHE_KEY = "ant_links_cache_v1_" + PAGE;
   var DAY = 864e5;
 
-  // Traffic source, from links like links.antdavis.com/?s=ig
+  // Traffic source, from links like podcast.antdavis.com/?s=li
   var rawSrc = (new URLSearchParams(location.search).get("s") || "").toLowerCase();
   var SRC = /^[a-z0-9_-]{1,40}$/.test(rawSrc) ? rawSrc : null;
 
@@ -141,9 +155,8 @@ body.pod .bio{color:var(--txt);font-size:18px;font-weight:700;line-height:1.35;m
   }
 
   function icon(key) {
-    var path = ICONS[key] || ICONS.link;
     var wrap = el("div", "ico");
-    wrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + "</svg>"; // static, from config.js only
+    wrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[key] || ICONS.link) + "</svg>"; // static, from config.js only
     return wrap;
   }
 
@@ -156,14 +169,48 @@ body.pod .bio{color:var(--txt);font-size:18px;font-weight:700;line-height:1.35;m
     return "Ends in " + d + " day" + (d === 1 ? "" : "s");
   }
 
-  function endedText(l) {
-    var d = new Date(l.ends_at);
-    return "Ended " + d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-  }
-
   function safeUrl(u) { return /^(https?:\/\/|mailto:)/i.test(u || "") ? u : null; }
 
-  function card(l, st, now) {
+  // Pulls the video ID out of any normal YouTube link. Channel links return null.
+  function videoId(u) {
+    var m = /^https?:\/\/(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|live\/|shorts\/|embed\/))([\w-]{11})(?![\w-])/i.exec(u || "");
+    return m ? m[1] : null;
+  }
+
+  function track(node, l) {
+    var fn = function () {
+      if (String(l.id).indexOf("fb") === 0) return;
+      try { rpc("track_click", { p_link: l.id, p_source: SRC }, { keepalive: true }).catch(function () {}); } catch (e) {}
+    };
+    node.addEventListener("click", fn);
+    node.addEventListener("auxclick", fn);
+  }
+
+  // The big episode picture. It comes from the YouTube link, so changing the link changes the picture.
+  function episode(l, id, title) {
+    var a = el("a", "ep");
+    a.href = l.url; a.rel = "noopener";
+    var shot = el("div", "shot");
+    var img = document.createElement("img");
+    img.alt = "";
+    var small = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg", tried = false;
+    function useSmall() { if (tried) { img.remove(); return; } tried = true; img.src = small; }
+    img.onload = function () { if (!tried && img.naturalWidth <= 120) useSmall(); }; // YouTube's grey "no picture" image
+    img.onerror = useSmall;
+    img.src = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
+    shot.appendChild(img);
+    a.appendChild(shot);
+    var cta = el("div", "cta"), play = el("div", "play"), body = el("div", "body");
+    play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>';
+    body.appendChild(el("div", "t", l.title));
+    if (title) body.appendChild(el("div", "s", title));
+    cta.appendChild(play); cta.appendChild(body);
+    a.appendChild(cta);
+    track(a, l);
+    return a;
+  }
+
+  function card(l, st, now, label) {
     var ended = st === "ended";
     var href = ended ? null : safeUrl(l.url);
     var node = href ? el("a", "link") : el("div", "link");
@@ -172,46 +219,30 @@ body.pod .bio{color:var(--txt);font-size:18px;font-weight:700;line-height:1.35;m
     if (ended) node.classList.add("ended");
     node.appendChild(icon(l.icon));
     var body = el("div", "body");
-    body.appendChild(el("div", "t", l.title));
+    body.appendChild(el("div", "t", label || l.title));
+    if (label && label !== l.title && href) node.setAttribute("aria-label", l.title);
     if (l.subtitle) body.appendChild(el("div", "s", l.subtitle));
     var soon = ended ? null : endsText(l, now);
     if (soon) body.appendChild(el("div", "soon", soon));
     node.appendChild(body);
     if (ended) {
-      node.appendChild(el("span", "pill", endedText(l)));
+      node.appendChild(el("span", "pill", "Ended " + new Date(l.ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })));
     } else if (href) {
       var a = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       a.setAttribute("viewBox", "0 0 24 24"); a.setAttribute("class", "arrow");
       a.innerHTML = '<path d="M9 5l7 7-7 7"/>';
       node.appendChild(a);
-      var track = function () {
-        if (String(l.id).indexOf("fb") === 0) return;
-        try { rpc("track_click", { p_link: l.id, p_source: SRC }, { keepalive: true }).catch(function () {}); } catch (e) {}
-      };
-      node.addEventListener("click", track);
-      node.addEventListener("auxclick", track);
+      track(node, l);
     }
     return node;
   }
 
+  function isSocial(l) { return /^https?:\/\/(www\.)?(instagram|tiktok|linkedin)\.com\//i.test(l.url || ""); }
+
   function render(data, note) {
-    var s = data.settings || {};
-    var av0 = document.getElementById("avatar");
-    document.getElementById("name").textContent = s.display_name || "Ant Davis";
-    document.getElementById("tagline").textContent = s.tagline || "";
-    document.getElementById("bio").textContent = s.bio || "";
-    document.getElementById("eplabel").hidden = !(IS_POD && s.bio);
-    var initials = String(s.display_name || "Ant Davis").split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
-    if (!(s.avatar_url && /^https:\/\//i.test(s.avatar_url))) av0.textContent = initials;
-    var av = document.getElementById("avatar");
-    if (s.avatar_url && /^https:\/\//i.test(s.avatar_url)) {
-      av.textContent = "";
-      var img = document.createElement("img");
-      img.src = s.avatar_url; img.alt = s.display_name || "Ant Davis";
-      av.appendChild(img);
-    }
-    var now = Date.now();
-    var items = [];
+    var s = data.settings || {}, now = Date.now(), items = [];
+    document.getElementById("name").textContent = s.display_name || "Click Happens";
+    document.getElementById("tagline").textContent = s.tagline || "Human Cyber News with Ant Davis";
     (data.links || []).forEach(function (l) {
       var st = state(l, now);
       if (st !== "hidden") items.push({ l: l, st: st });
@@ -220,21 +251,36 @@ body.pod .bio{color:var(--txt);font-size:18px;font-weight:700;line-height:1.35;m
     root.textContent = "";
     if (note) root.appendChild(el("p", "note", note));
 
-    // Featured links first, then each section in the order it first appears.
-    items.filter(function (x) { return x.l.is_featured && x.st === "live"; })
-      .forEach(function (x) { root.appendChild(card(x.l, x.st, now)); });
-
-    var order = [], groups = {};
+    var shown = false, order = [], groups = {}, social = [];
     items.forEach(function (x) {
-      if (x.l.is_featured && x.st === "live") return;
+      if (x.l.is_featured && x.st === "live") {
+        var id = shown ? null : videoId(x.l.url);
+        if (id) { shown = true; root.appendChild(episode(x.l, id, s.bio || x.l.subtitle)); }
+        else root.appendChild(card(x.l, x.st, now));
+        return;
+      }
+      if (x.st === "live" && isSocial(x.l)) { social.push(x.l); return; }
       var key = x.l.section || "";
       if (!groups[key]) { groups[key] = []; order.push(key); }
       groups[key].push(x);
     });
     order.forEach(function (key) {
-      if (key) root.appendChild(el("h2", null, key));
-      groups[key].forEach(function (x) { root.appendChild(card(x.l, x.st, now)); });
+      var listen = key === "Listen", box = root;
+      if (key) root.appendChild(el("h2", null, key === "Read and follow" && social.length ? "Read" : key));
+      if (listen) { box = el("div", "pair"); root.appendChild(box); }
+      groups[key].forEach(function (x) {
+        box.appendChild(card(x.l, x.st, now, listen ? x.l.title.replace(/^Listen on /i, "") : null));
+      });
     });
+    if (social.length) {
+      var row = el("div", "social");
+      social.forEach(function (l) {
+        var a = el("a"); a.href = l.url; a.rel = "noopener";
+        a.appendChild(icon(l.icon)); a.appendChild(el("span", null, l.title));
+        track(a, l); row.appendChild(a);
+      });
+      root.appendChild(row);
+    }
   }
 
   function readCache() {
@@ -244,19 +290,22 @@ body.pod .bio{color:var(--txt);font-size:18px;font-weight:700;line-height:1.35;m
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) {}
   }
 
-  var cached = readCache();
-  if (cached) render(cached);
+  // Wait briefly for the latest links before showing a saved copy, so last week's episode doesn't flash up first.
+  var cached = readCache(), done = false;
+  var timer = cached ? setTimeout(function () { if (!done) render(cached); }, 2500) : null;
 
   rpc("get_page", { p_page: PAGE })
     .then(function (r) { if (!r.ok) throw new Error("bad status"); return r.json(); })
     .then(function (data) {
       if (!data || !data.links) throw new Error("bad data");
+      done = true; clearTimeout(timer);
       writeCache(data);
       render(data);
     })
     .catch(function () {
-      if (cached) return; // already showing the saved copy
-      render({ settings: IS_POD ? { display_name: "Click Happens", tagline: "Human Cyber News with Ant Davis" } : {}, links: IS_POD ? C.FALLBACK_LINKS_PODCAST : C.FALLBACK_LINKS }, IS_POD ? "Showing the main places to listen while the rest loads." : "Showing my main profiles while the rest loads.");
+      done = true; clearTimeout(timer);
+      if (cached) { render(cached); return; }
+      render({ links: C.FALLBACK_LINKS_PODCAST }, "Showing the main places to watch and listen while the rest loads.");
     });
 
   // Count the visit once per browser session.
